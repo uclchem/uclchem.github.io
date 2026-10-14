@@ -81,6 +81,17 @@ makerates
 ../user_docs/dev-web
 ```
 
+% ===== BEGIN MULTINET_DOCS_GATE =====
+% TEMPORARY: glob toctree so the page can be excluded from older builds (see conf.py).
+% When MULTINET_DOCS_GATE is removed, move the page into the "Development" toctree above and delete this block.
+```{toctree}
+:maxdepth: 2
+:glob:
+
+../user_docs/dev-multiple-*
+```
+% ===== END MULTINET_DOCS_GATE =====
+
 ```{toctree}
 :maxdepth: 2
 :caption: Troubleshooting

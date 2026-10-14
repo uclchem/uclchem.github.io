@@ -258,6 +258,7 @@ class MultiVersionBuilder:
             env_vars = {
                 "DOCS_VERSION": version_name,
                 "DOCS_DISPLAY_NAME": display_name,
+                "DOCS_GIT_REF": git_ref,  # MULTINET_DOCS_GATE: only used by the version gate in conf.py
                 "NOTEBOOKS_PATH": str(notebooks_temp / "notebooks"),
                 "UCLCHEM_SOURCE_PATH": str(source_temp / "src")  # Point to src directory, not src/uclchem
             }

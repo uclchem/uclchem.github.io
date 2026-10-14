@@ -6,6 +6,7 @@
 # -- Path setup --------------------------------------------------------------
 # Standalone setup: Use installed UCLCHEM package (no relative paths)
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -87,6 +88,36 @@ exclude_patterns = [
 # the legacy copy when the preferred version is actually present.
 if Path('notebooks/1_first_model_object.ipynb').exists():
     exclude_patterns.append('notebooks/1_first_model.ipynb')
+
+# ===== BEGIN MULTINET_DOCS_GATE =====
+# TEMPORARY: hides the multiple-networks page (user_docs/dev-multiple-networks.md)
+# from docs builds of v4.0.0 and older, because it documents the uv-based
+# workflow introduced after 4.0.0. To remove once every built version
+# includes it: delete everything between BEGIN/END MULTINET_DOCS_GATE here, the
+# DOCS_GIT_REF line in scripts/build_docs.py, the glob toctree in
+# user-guide/index.md, and the note at the top of the page. Search: MULTINET_DOCS_GATE
+# Pages that only apply to releases newer than 4.0.0 (and develop). Excluded
+# from multi-version builds of older refs. DOCS_GIT_REF is the real git ref
+# (the "main" alias keeps its name across releases, so DOCS_VERSION alone
+# cannot tell which release it points to). Single local builds (no
+# DOCS_VERSION) keep these pages. They are referenced from toctrees via glob
+# patterns so exclusion does not raise warnings.
+POST_4_0_0_PAGES = [
+    'user_docs/dev-multiple-networks.md',
+]
+
+
+def _newer_than_4_0_0(ref):
+    """True for develop or a vX.Y.Z ref above 4.0.0; False for anything else."""
+    if ref == 'develop':
+        return True
+    m = re.fullmatch(r'v?(\d+)\.(\d+)\.(\d+)', ref or '')
+    return bool(m) and tuple(int(g) for g in m.groups()) > (4, 0, 0)
+
+
+if docs_version and not _newer_than_4_0_0(os.environ.get('DOCS_GIT_REF', docs_version)):
+    exclude_patterns.extend(POST_4_0_0_PAGES)
+# ===== END MULTINET_DOCS_GATE =====
 
 # -- Options for HTML output -------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#options-for-html-output
