@@ -6,14 +6,21 @@
 # updating here when a new stable version is cut.
 
 versions:
-- git_ref: docs-v4.0.1-d48059a-20261102
+- git_ref: docs-v4.0.2-ec9f78b-20261208
   version_name: main
   display_name: main (latest stable)
   url_path: /main/
   preferred: true
   execute: false
-  description: Latest stable release (currently docs-v4.0.1-d48059a-20261102) — stable
+  description: Latest stable release (currently docs-v4.0.2-ec9f78b-20261208) — stable
     URL alias
+- git_ref: docs-v4.0.2-ec9f78b-20261208
+  version_name: docs-v4.0.2-ec9f78b-20261208
+  display_name: docs-v4.0.2-ec9f78b-20261208
+  url_path: /docs-v4.0.2-ec9f78b-20261208/
+  preferred: false
+  execute: false
+  description: Stable release docs-v4.0.2-ec9f78b-20261208
 - git_ref: docs-v4.0.1-d48059a-20261102
   version_name: docs-v4.0.1-d48059a-20261102
   display_name: docs-v4.0.1-d48059a-20261102
